@@ -56,18 +56,33 @@ in
   };
 
   config = mkIf cfg.enable {
+    # Temporary workaround for KDE's stuck idle-dimming state on wake/unlock.
+    # Bug 513809 is marked fixed for the PowerDevil-restart case, but later
+    # comments describe the same 30% dimming after idle on eDP and multiple outputs:
+    # https://bugs.kde.org/show_bug.cgi?id=513809
+    # Related automatic-sleep/wake report: https://bugs.kde.org/show_bug.cgi?id=523988
+    # Re-enable once upstream reliably restores idle dimming on all displays.
     xdg.configFile."powerdevilrc".text = ''
+      [AC][Display]
+      DimDisplayWhenIdle=false
+
       [AC][Performance]
       PowerProfile=${cfg.acProfile}
 
       [AC][RunScript]
       ProfileLoadCommand=${acModeScript}
 
+      [Battery][Display]
+      DimDisplayWhenIdle=false
+
       [Battery][Performance]
       PowerProfile=${cfg.batteryProfile}
 
       [Battery][RunScript]
       ProfileLoadCommand=${batteryModeScript}
+
+      [LowBattery][Display]
+      DimDisplayWhenIdle=false
     '';
   };
 }
