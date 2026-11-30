@@ -1,6 +1,8 @@
 { pkgs, pkgsUnstable, ... }:
 
 {
+  imports = [ ./printing.nix ];
+
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
   programs = {
