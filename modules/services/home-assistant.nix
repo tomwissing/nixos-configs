@@ -30,6 +30,9 @@
 
     config = {
       default_config = { };
+      # Home Assistant is migrating HTTP server settings to UI storage. Keep
+      # these declarative until a NixOS option or other declarative alternative
+      # exists; YAML HTTP configuration is scheduled to stop working in 2027.2.
       http = {
         server_host = "::1";
         trusted_proxies = [ "::1" ];
