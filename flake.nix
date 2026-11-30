@@ -45,7 +45,7 @@
       };
     in
     {
-      # Reusable Home Manager module for PowerDevil profiles and power-state hooks.
+      # Reusable Home Manager module for PowerDevil display modes.
       homeManagerModules.powerdevilPowerStates = import ./modules/home-manager/powerdevil-power-states.nix;
 
       formatter = nixpkgs.lib.genAttrs [

@@ -21,7 +21,7 @@ let
 in
 {
   options.services.powerdevilPowerStates = {
-    enable = mkEnableOption "PowerDevil power profiles and display modes";
+    enable = mkEnableOption "PowerDevil display modes";
 
     output = mkOption {
       type = types.str;
@@ -41,18 +41,6 @@ in
       example = "1920x1080@60";
       description = "KScreen mode to use while on battery power.";
     };
-
-    acProfile = mkOption {
-      type = types.enum [ "performance" "balanced" "power-saver" ];
-      default = "balanced";
-      description = "Power profile to use while on AC power.";
-    };
-
-    batteryProfile = mkOption {
-      type = types.enum [ "performance" "balanced" "power-saver" ];
-      default = "power-saver";
-      description = "Power profile to use while on battery power.";
-    };
   };
 
   config = mkIf cfg.enable {
@@ -66,17 +54,11 @@ in
       [AC][Display]
       DimDisplayWhenIdle=false
 
-      [AC][Performance]
-      PowerProfile=${cfg.acProfile}
-
       [AC][RunScript]
       ProfileLoadCommand=${acModeScript}
 
       [Battery][Display]
       DimDisplayWhenIdle=false
-
-      [Battery][Performance]
-      PowerProfile=${cfg.batteryProfile}
 
       [Battery][RunScript]
       ProfileLoadCommand=${batteryModeScript}

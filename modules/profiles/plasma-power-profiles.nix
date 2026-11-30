@@ -13,8 +13,6 @@
       output = "eDP-1";
       acMode = "1920x1080@144";
       batteryMode = "1920x1080@60";
-      acProfile = "balanced";
-      batteryProfile = "power-saver";
     };
   };
 }

@@ -6,6 +6,9 @@
 }:
 
 {
+  boot.kernelModules = [ "msi-ec" ];
+  boot.extraModulePackages = [ config.boot.kernelPackages.msi-ec ];
+
   imports = [
     ./disko.nix
     ./hardware-configuration.nix
@@ -61,8 +64,17 @@
     };
   };
   services.desktopManager.plasma6.enable = true;
-  # PowerDevil uses PPD for the Balanced and Power Saver profiles.
-  services.power-profiles-daemon.enable = true;
+  # TLP manages battery charge thresholds; tlp-pd provides the profile API
+  # PowerDevil uses for the Balanced and Power Saver controls.
+  services.power-profiles-daemon.enable = false;
+  services.tlp = {
+    enable = true;
+    pd.enable = true;
+    settings = {
+      START_CHARGE_THRESH_BAT1 = 0;
+      STOP_CHARGE_THRESH_BAT1 = 90;
+    };
+  };
 
   # Unlock KWallet with the LUKS password on autologin (see NixOS wiki: KDE)
   systemd.services.plasmalogin.serviceConfig.KeyringMode = "inherit";
