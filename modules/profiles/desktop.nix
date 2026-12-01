@@ -3,8 +3,11 @@
 {
   imports = [ ./printing.nix ];
 
-  # Use NixOS defaults: 50% RAM, zstd compression, and priority 5.
-  zramSwap.enable = true;
+  # zstd and priority 5 stay at their NixOS defaults.
+  zramSwap = {
+    enable = true;
+    memoryPercent = 75;
+  };
 
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 

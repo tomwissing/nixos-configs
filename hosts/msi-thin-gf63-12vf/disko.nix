@@ -2,7 +2,7 @@
 #   p1  16M      MSR            (existing, untouched)
 #   p2  804.5G   BitLocker data (existing, untouched - no content = never formatted)
 #   p3  1G       ESP  -> /boot  (relocated into the former free-space hole)
-#   p4  148.4G   LUKS2 -> btrfs (subvols @ @home @nix @snapshots, 8G swapfile,
+#   p4  148.4G   LUKS2 -> btrfs (subvols @ @home @nix @snapshots, 32G swapfile,
 #             single shared space pool - no more LVM boundary exhaustion)
 # destroy = false guarantees disko never wipefs's this disk (protects p2).
 # alignment = 1 keeps sgdisk --align-end from moving the exact existing boundaries.
@@ -109,7 +109,7 @@
                   };
                   "@swap" = {
                     mountpoint = "/swap";
-                    swap.swapfile.size = "8G";
+                    swap.swapfile.size = "32G";
                   };
                 };
               };
