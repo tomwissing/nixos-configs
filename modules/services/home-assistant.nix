@@ -44,17 +44,17 @@
 
       # The classic Growatt API is rate limited. Disable automatic polling in
       # each classic-auth Growatt entry's System options, then refresh each
-      # entry every 30 minutes, staggered by 15 minutes. Updating one entity
+      # entry every hour, staggered by 30 minutes. Updating one entity
       # refreshes the coordinator for its whole config entry.
       automation = [
         {
           id = "growatt_classic_poll_sph";
           alias = "Growatt classic polling · SPH";
-          description = "Refresh the classic-auth SPH every 30 minutes.";
+          description = "Refresh the classic-auth SPH every hour.";
           trigger = [
             {
               platform = "time_pattern";
-              minutes = "/30";
+              minutes = "0";
             }
           ];
           action = [
@@ -68,17 +68,11 @@
         {
           id = "growatt_classic_poll_balkonkraftwerk";
           alias = "Growatt classic polling · Balkonkraftwerk";
-          description = "Refresh the classic-auth Balkonkraftwerk every 30 minutes, offset from the SPH.";
+          description = "Refresh the classic-auth Balkonkraftwerk every hour, offset by 30 minutes from the SPH.";
           trigger = [
             {
               platform = "time_pattern";
-              minutes = "/15";
-            }
-          ];
-          condition = [
-            {
-              condition = "template";
-              value_template = "{{ now().minute in [15, 45] }}";
+              minutes = "30";
             }
           ];
           action = [
