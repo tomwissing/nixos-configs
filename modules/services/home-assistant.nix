@@ -41,49 +41,6 @@
       "automation ui" = "!include automations.yaml";
       "scene ui" = "!include scenes.yaml";
       "script ui" = "!include scripts.yaml";
-
-      # The classic Growatt API is rate limited. Disable automatic polling in
-      # each classic-auth Growatt entry's System options, then refresh each
-      # entry every hour, staggered by 30 minutes. Updating one entity
-      # refreshes the coordinator for its whole config entry.
-      automation = [
-        {
-          id = "growatt_classic_poll_garten";
-          alias = "Growatt classic polling · Garten";
-          description = "Refresh the classic-auth Garten plant every hour.";
-          trigger = [
-            {
-              platform = "time_pattern";
-              minutes = "0";
-            }
-          ];
-          action = [
-            {
-              action = "homeassistant.update_entity";
-              target.entity_id = "sensor.garten_total_ausgangsleistung";
-            }
-          ];
-          mode = "single";
-        }
-        {
-          id = "growatt_classic_poll_balkonkraftwerk";
-          alias = "Growatt classic polling · Balkonkraftwerk";
-          description = "Refresh the classic-auth Balkonkraftwerk every hour, offset by 30 minutes from the SPH.";
-          trigger = [
-            {
-              platform = "time_pattern";
-              minutes = "30";
-            }
-          ];
-          action = [
-            {
-              action = "homeassistant.update_entity";
-              target.entity_id = "sensor.balkonkraftwerk_total_ausgangsleistung";
-            }
-          ];
-          mode = "single";
-        }
-      ];
     };
   };
 
