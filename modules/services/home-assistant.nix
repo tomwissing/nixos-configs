@@ -48,9 +48,9 @@
       # refreshes the coordinator for its whole config entry.
       automation = [
         {
-          id = "growatt_classic_poll_sph";
-          alias = "Growatt classic polling · SPH";
-          description = "Refresh the classic-auth SPH every hour.";
+          id = "growatt_classic_poll_garten";
+          alias = "Growatt classic polling · Garten";
+          description = "Refresh the classic-auth Garten plant every hour.";
           trigger = [
             {
               platform = "time_pattern";
@@ -60,7 +60,7 @@
           action = [
             {
               action = "homeassistant.update_entity";
-              target.entity_id = "sensor.__growatt_sph_id___pv_gesamtleistung";
+              target.entity_id = "sensor.garten_total_ausgangsleistung";
             }
           ];
           mode = "single";
