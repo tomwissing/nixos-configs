@@ -1,7 +1,10 @@
 { pkgs, pkgsUnstable, ... }:
 
 {
-  imports = [ ./printing.nix ];
+  imports = [
+    ./printing.nix
+    ./games.nix
+  ];
 
   # zstd and priority 5 stay at their NixOS defaults.
   zramSwap = {

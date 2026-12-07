@@ -32,6 +32,7 @@
 
   hardware.enableRedistributableFirmware = true;
   hardware.graphics.enable = true;
+  hardware.bluetooth.enable = true;
 
   nixpkgs.config.allowUnfreePredicate =
     pkg:
