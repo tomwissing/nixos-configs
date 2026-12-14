@@ -2,11 +2,24 @@
   config,
   pkgs,
   lib,
+  pkgsUnstable,
+  inputs,
   ...
 }:
 
 {
+  # Keep Home Assistant and its NixOS options in sync with the pinned unstable
+  # nixpkgs input. Updating flake.lock picks up newer releases.
+  nixpkgs.overlays = [
+    (_final: _prev: {
+      inherit (pkgsUnstable) home-assistant;
+    })
+  ];
+
+  disabledModules = [ "services/home-automation/home-assistant.nix" ];
+
   imports = [
+    "${inputs.nixpkgs-unstable-small}/nixos/modules/services/home-automation/home-assistant.nix"
     ./home-assistant-solar.nix
     ./home-assistant-home.nix
     ./home-assistant-private.nix
