@@ -2,10 +2,10 @@
   description = "NixOS flake";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11-small";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     # Shared unstable packages and the tablet's testing kernel.
     # flake.lock pins the revision; update this input to pick up newer builds.
-    nixpkgs-unstable-small.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     nixos-wsl = {
       url = "github:nix-community/nixos-wsl/main";
@@ -35,7 +35,7 @@
     let
       pkgsUnstableFor =
         system:
-        import inputs.nixpkgs-unstable-small {
+        import inputs.nixpkgs-unstable {
           inherit system;
           config.allowUnfree = true;
         };

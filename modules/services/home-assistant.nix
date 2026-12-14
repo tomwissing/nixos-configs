@@ -19,7 +19,7 @@
   disabledModules = [ "services/home-automation/home-assistant.nix" ];
 
   imports = [
-    "${inputs.nixpkgs-unstable-small}/nixos/modules/services/home-automation/home-assistant.nix"
+    "${inputs.nixpkgs-unstable}/nixos/modules/services/home-automation/home-assistant.nix"
     ./home-assistant-solar.nix
     ./home-assistant-home.nix
     ./home-assistant-private.nix
